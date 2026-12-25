@@ -44,8 +44,11 @@ public class AddCookiesInterceptor implements Interceptor {
                 cookiesMap.put(SOFIA_TRAFFIC_SESSION, cookie);
             }
         }
-        builder.addHeader("cookie", cookiesMap.get(SOFIA_TRAFFIC_SESSION));
-        builder.addHeader("cookie", cookiesMap.get(XSRF_TOKEN));
+        String sessionCookie = cookiesMap.get(SOFIA_TRAFFIC_SESSION);
+        String xsrfCookie = cookiesMap.get(XSRF_TOKEN);
+
+        builder.addHeader("cookie", sessionCookie != null ? sessionCookie : "");
+        builder.addHeader("cookie", xsrfCookie != null ? xsrfCookie : "");
 
 
         if (xsrfToken != null){
